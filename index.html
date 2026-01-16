@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Analyst Toolkit | Prompt Library</title>
+    <style>
+        /* --- CSS Styles --- */
+        :root {
+            /* Light Mode Palette */
+            --bg-dark: #f8fafc; /* Light Slate Background */
+            --bg-card: #ffffff;
+            --bg-card-hover: #f1f5f9;
+            
+            --text-primary: #0f172a; /* Dark Slate Text */
+            --text-secondary: #475569;
+            
+            /* Global Accent (Purple) for Header/Footer branding */
+            --accent-primary: #7c3aed; 
+            
+            --border-color: #e2e8f0;
+            --border-highlight: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            /* Purple-tinted background for BA theme - subtle on white */
+            background-image: radial-gradient(circle at top center, rgba(124, 58, 237, 0.05), transparent 40%);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 2rem 1rem;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -0.02em; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+        /* --- Header --- */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, #0f172a, #475569);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p { color: var(--text-secondary); font-size: 1.2rem; }
+
+        /* --- How It Works (Simplified with Arrows) --- */
+        .how-it-works {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 4rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 1rem;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .step-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+            z-index: 2;
+        }
+
+        .step:hover .step-icon-wrapper {
+            transform: scale(1.1);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .step-content { padding: 0 0.5rem; }
+
+        .step-title {
+            font-size: 1rem;
+            color: var(--text-primary);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .step-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .step-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 60px;
+            color: var(--border-highlight);
+            font-size: 1.5rem;
+            font-weight: 300;
+            flex: 0 0 auto;
+        }
+
+        /* --- Main Content --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-primary);
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-icon { font-size: 1.5rem; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        /* --- Card Styles --- */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        /* --- Category: Requirements Core (Professional Blue) --- */
+        .card-reqs { 
+            background: linear-gradient(to bottom right, #ffffff, #eff6ff); 
+            border-color: #bfdbfe; 
+        }
+        .card-reqs:hover { 
+            border-color: #3b82f6; /* Blue-500 */
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.15); 
+        }
+        .card-reqs .card-btn.primary { 
+            background: #dbeafe; /* Blue-100 */
+            border-color: #93c5fd; /* Blue-300 */
+            color: #1d4ed8; /* Blue-700 */
+        }
+        .card-reqs .card-btn.primary:hover { 
+            background: #bfdbfe; /* Blue-200 */
+        }
+
+        /* --- Category: Strategy (Orange) --- */
+        .card-strat { 
+            background: linear-gradient(to bottom right, #ffffff, #fff7ed); 
+            border-color: #ffedd5; 
+        }
+        .card-strat:hover { 
+            border-color: #f97316; 
+            box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.15); 
+        }
+        .card-strat .card-btn.primary { 
+            background: #ffedd5; 
+            border-color: #fed7aa; 
+            color: #ea580c; 
+        } 
+        .card-strat .card-btn.primary:hover { 
+            background: #fed7aa; 
+        }
+
+        /* --- Category: Communication (Cyan) --- */
+        .card-comm { 
+            background: linear-gradient(to bottom right, #ffffff, #ecfeff); 
+            border-color: #cffafe; 
+        }
+        .card-comm:hover { 
+            border-color: #06b6d4; 
+            box-shadow: 0 10px 25px -5px rgba(8, 145, 178, 0.15); 
+        }
+        .card-comm .card-btn.primary { 
+            background: #cffafe; 
+            border-color: #a5f3fc; 
+            color: #0891b2; 
+        } 
+        .card-comm .card-btn.primary:hover { 
+            background: #a5f3fc; 
+        }
+
+        .card-icon { font-size: 2rem; margin-bottom: 1rem; }
+        .card-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-primary); }
+        .card-desc { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem; flex-grow: 1; line-height: 1.5; }
+
+        .card-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: auto;
+        }
+
+        .card-btn {
+            flex: 1;
+            padding: 0.6rem;
+            font-size: 0.9rem;
+            border-radius: 6px;
+            border: 1px solid rgba(0,0,0,0.05);
+            background: rgba(255,255,255,0.6);
+            color: var(--text-primary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .card-btn:hover { background: #ffffff; }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            margin-top: 5rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+        .footer-icon { font-size: 2rem; margin-bottom: 1rem; display: inline-block; animation: float 3s ease-in-out infinite; }
+        .footer-name { font-weight: 700; color: var(--text-primary); }
+        .copy-protect { font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.7; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+        /* --- Modal --- */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;
+            backdrop-filter: blur(4px);
+        }
+        .modal-content {
+            background: #ffffff; width: 90%; max-width: 700px; border-radius: 12px;
+            border: 1px solid var(--border-color); padding: 2rem; display: flex; flex-direction: column;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .modal-title { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); }
+        .modal-close { background: none; border: none; color: var(--text-secondary); font-size: 2rem; cursor: pointer; line-height: 1; }
+        .prompt-box {
+            background: #f8fafc; padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border-color);
+            color: #334155; font-family: monospace; font-size: 0.95rem; white-space: pre-wrap;
+            max-height: 500px; overflow-y: auto; margin-bottom: 1.5rem; line-height: 1.6;
+        }
+        .modal-btn {
+            align-self: flex-end; padding: 0.75rem 1.5rem; background: var(--text-primary);
+            color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 1rem;
+        }
+        .modal-btn:hover { background: #334155; }
+
+        /* Responsive */
+        @media (max-width: 768px) { 
+            .grid { grid-template-columns: 1fr; } 
+            .how-it-works { flex-direction: column; align-items: center; gap: 2rem; }
+            .step-arrow { transform: rotate(90deg); height: auto; margin: 0.5rem 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Business Analyst Toolkit</h1>
+        <p>Expert Prompts for Requirements, Strategy & Process Mapping</p>
+    </div>
+
+    <!-- How It Works (Simplified with Arrows) -->
+    <div class="how-it-works">
+        <div class="step">
+            <div class="step-icon-wrapper">📋</div>
+            <div class="step-content">
+                <div class="step-title">1. Identify</div>
+                <div class="step-desc">Select your analysis task</div>
+            </div>
+        </div>
+        
+        <div class="step-arrow">→</div>
+        
+        <div class="step">
+            <div class="step-icon-wrapper">🤖</div>
+            <div class="step-content">
+                <div class="step-title">2. Copy</div>
+                <div class="step-desc">Grab the prompt</div>
+            </div>
+        </div>
+        
+        <div class="step-arrow">→</div>
+        
+        <div class="step">
+            <div class="step-icon-wrapper">💬</div>
+            <div class="step-content">
+                <div class="step-title">3. Paste</div>
+                <div class="step-desc">Input to AI tool</div>
+            </div>
+        </div>
+        
+        <div class="step-arrow">→</div>
+        
+        <div class="step">
+            <div class="step-icon-wrapper">✨</div>
+            <div class="step-content">
+                <div class="step-title">4. Refine</div>
+                <div class="step-desc">Get your artifacts</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+
+        <!-- Section 1: Requirements & Analysis -->
+        <div id="section-reqs" class="section-group">
+            <h2 class="section-title"><span class="section-icon" style="color: #2563eb;">📝</span> Requirements Core</h2>
+            <div class="grid">
+                <!-- User Story Writer -->
+                <div class="card card-reqs" onclick="openModal('card-story')">
+                    <div>
+                        <div class="card-icon">📖</div>
+                        <h3 class="card-title">User Story Writer</h3>
+                        <p class="card-desc">Convert features into INVEST-compliant stories with Acceptance Criteria.</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn primary" onclick="copyCardPrompt('card-story', this, event)">Copy</button>
+                        <button class="card-btn" onclick="openModal('card-story'); event.stopPropagation()">View</button>
+                    </div>
+                </div>
+                <!-- Gap Analysis -->
+                <div class="card card-reqs" onclick="openModal('card-gap')">
+                    <div>
+                        <div class="card-icon">🌉</div>
+                        <h3 class="card-title">Gap Analysis</h3>
+                        <p class="card-desc">Identify missing requirements between 'As-Is' state and 'To-Be' vision.</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn primary" onclick="copyCardPrompt('card-gap', this, event)">Copy</button>
+                        <button class="card-btn" onclick="openModal('card-gap'); event.stopPropagation()">View</button>
+                    </div>
+                </div>
+                <!-- Use Case Builder -->
+                <div class="card card-reqs" onclick="openModal('card-usecase')">
+                    <div>
+                        <div class="card-icon">🗺️</div>
+                        <h3 class="card-title">Use Case Builder</h3>
+                        <p class="card-desc">Draft detailed Use Cases with actors, preconditions, and alternate flows.</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn primary" onclick="copyCardPrompt('card-usecase', this, event)">Copy</button>
+                        <button class="card-btn" onclick="openModal('card-usecase'); event.stopPropagation()">View</button>
+                    </div>
+                </div>
+                <!-- Acceptance Criteria -->
+                <div class="card card-reqs" onclick="openModal('card-ac')">
+                    <div>
+                        <div class="card-icon">✅</div>
+                        <h3 class="card-title">AC Generator</h3>
+                        <p class="card-desc">Generate strict Given/When/Then acceptance criteria for stories.</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn primary" onclick="copyCardPrompt('card-ac', this, event)">Copy</button>
+                        <button class="card-btn" onclick="openModal('card-ac'); event.stopPropagation()">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Strategy & Modeling -->
+        <div id="section-strat" class="section-group">
+            <h2 class="section-title"><span class="section-icon" style="color: #ea580c;">📊</span> Strategy & Modeling</h2>
+            <div class="grid">
+                <!-- Process Flow -->
+                <div class="card card-strat" onclick="openModal('card-flow')">
+                    <div>
+                        <div class="card-icon">🔄</div>
+                        <h3 class="card-title">Process Modeler</h3>
+                        <p class="card-desc">Generate Mermaid JS syntax to visualize complex business process flows.</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn primary" onclick="copyCardPrompt('card-flow', this, event)">Copy</button>
+                        <button class="card-btn" onclick="openModal('card-flow'); event.stopPropagation()">View</button>
+                    </div>
+                </div>
+                <!-- Data Dictionary -->
+                <div class="card card-strat" onclick="openModal('card-data')">
+                    <div>
+                        <div class="card-icon">📚</div>
+                        <h3 class="card-title">Data Dictionary</h3>
+                        <p class="card-desc">Extract data entities, attributes, and types from requirements text.</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn primary" onclick="copyCardPrompt('card-data', this, event)">Copy</button>
+                        <button class="card-btn" onclick="openModal('card-data'); event.stopPropagation()">View</button>
+                    </div>
+                </div>
+                <!-- Risk Assessment -->
+                <div class="card card-strat" onclick="openModal('card-risk')">
+                    <div>
+                        <div class="card-icon">⚠️</div>
+                        <h3 class="card-title">Risk Assessment</h3>
+                        <p class="card-desc">Identify project risks, probability, impact, and mitigation strategies.</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn primary" onclick="copyCardPrompt('card-risk', this, event)">Copy</button>
+                        <button class="card-btn" onclick="openModal('card-risk'); event.stopPropagation()">View</button>
+                    </div>
+                </div>
+                <!-- Stakeholder Map -->
+                <div class="card card-strat" onclick="openModal('card-stake')">
+                    <div>
+                        <div class="card-icon">👥</div>
+                        <h3 class="card-title">Stakeholder Map</h3>
+                        <p class="card-desc">Analyze stakeholders by Power/Interest and communication needs.</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn primary" onclick="copyCardPrompt('card-stake', this, event)">Copy</button>
+                        <button class="card-btn" onclick="openModal('card-stake'); event.stopPropagation()">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Communication -->
+        <div id="section-comm" class="section-group">
+            <h2 class="section-title"><span class="section-icon" style="color: #0891b2;">📢</span> Communication</h2>
+            <div class="grid">
+                <!-- Meeting Minutes -->
+                <div class="card card-comm" onclick="openModal('card-mins')">
+                    <div>
+                        <div class="card-icon">🎙️</div>
+                        <h3 class="card-title">Meeting Minutes</h3>
+                        <p class="card-desc">Turn raw notes into professional minutes with Action Items and Decisions.</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn primary" onclick="copyCardPrompt('card-mins', this, event)">Copy</button>
+                        <button class="card-btn" onclick="openModal('card-mins'); event.stopPropagation()">View</button>
+                    </div>
+                </div>
+                <!-- Change Request -->
+                <div class="card card-comm" onclick="openModal('card-cr')">
+                    <div>
+                        <div class="card-icon">📄</div>
+                        <h3 class="card-title">Change Request</h3>
+                        <p class="card-desc">Draft a formal CR including justification, impact analysis, and effort.</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="card-btn primary" onclick="copyCardPrompt('card-cr', this, event)">Copy</button>
+                        <button class="card-btn" onclick="openModal('card-cr'); event.stopPropagation()">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <span class="footer-icon">🚀</span>
+        <p>Built by <span class="footer-name">Ashish Kumar Sankhua</span></p>
+        <p class="copy-protect">&copy; 2026 All Rights Reserved</p>
+    </footer>
+
+    <!-- Hidden Prompts -->
+    <textarea id="card-story-prompt" style="display:none;">You are a Senior Business Analyst helping me write high-quality User Stories.
+
+Ask me these questions ONE AT A TIME. Wait for my answer before asking the next:
+
+1. What specific feature or functionality are we defining?
+2. Who is the specific user persona/actor?
+3. What value or benefit does this feature provide to them?
+4. Are there any specific constraints or acceptance criteria I should know?
+
+After I answer all 4, generate a set of INVEST-compliant User Stories. For each story, provide:
+• Title
+• Story Format (As a... I want to... So that...)
+• 3-5 Bulleted Acceptance Criteria
+• Priority Assessment
+
+Start now. Ask me question 1.</textarea>
+
+    <textarea id="card-gap-prompt" style="display:none;">You are a Business Analyst conducting a Gap Analysis.
+
+Ask me these questions ONE AT A TIME. Wait for my answer before asking the next:
+
+1. What is the current 'As-Is' state (process or system)?
+2. What is the desired 'To-Be' future state?
+3. Are we focusing on Functional, Process, or Data gaps?
+4. Are there any technical or budget constraints to bridging these gaps?
+
+After I answer all 4, generate a Gap Analysis Table with columns:
+• Gap Category
+• Description of Gap
+• Impact (High/Medium/Low)
+• Recommended Action to Bridge
+
+Start now. Ask me question 1.</textarea>
+
+    <textarea id="card-usecase-prompt" style="display:none;">You are a Systems Analyst documenting a detailed Use Case.
+
+Ask me these questions ONE AT A TIME. Wait for my answer before asking the next:
+
+1. What is the name of the process or system function?
+2. Who is the Primary Actor initiating this?
+3. What are the strict Preconditions (what must be true before starting)?
+4. Briefly describe the happy path flow.
+
+After I answer all 4, generate a Use Case Specification including:
+• Use Case Name & ID
+• Actor & Trigger
+• Preconditions & Postconditions
+• Main Success Scenario (Numbered steps)
+• Alternate Flows (Edge cases)
+• Exception Handling
+
+Start now. Ask me question 1.</textarea>
+
+    <textarea id="card-ac-prompt" style="display:none;">You are a Product Owner expert in BDD (Behavior Driven Development).
+
+Ask me these questions ONE AT A TIME. Wait for my answer before asking the next:
+
+1. What is the User Story we are refining?
+2. What is the "Happy Path" success outcome?
+3. What are the negative scenarios or validation errors?
+4. Are there any specific business rules (e.g., data limits, user roles)?
+
+After I answer all 4, generate strict Gherkin Syntax Acceptance Criteria:
+• Scenario: Happy Path (Given/When/Then)
+• Scenario: Negative Path (Given/When/Then)
+• Scenario: Edge Case (Given/When/Then)
+
+Start now. Ask me question 1.</textarea>
+
+    <textarea id="card-flow-prompt" style="display:none;">You are a Process Architect helping me visualize a workflow.
+
+Ask me these questions ONE AT A TIME. Wait for my answer before asking the next:
+
+1. What process are we mapping?
+2. What is the trigger/start point?
+3. What are the key decision points (Yes/No questions)?
+4. What is the final end state?
+
+After I answer all 4, generate valid Mermaid JS Flowchart syntax (graph TD) that includes:
+• Distinct shapes for Start/End, Processes, and Decisions
+• Clear labels on arrows
+• Subgraphs if applicable
+
+Start now. Ask me question 1.</textarea>
+
+    <textarea id="card-data-prompt" style="display:none;">You are a Data Analyst creating a Data Dictionary.
+
+Ask me these questions ONE AT A TIME. Wait for my answer before asking the next:
+
+1. What screen, report, or API endpoint are we analyzing?
+2. List the key data fields or entities involved.
+3. Are there specific validation rules (e.g., mandatory, unique, specific format)?
+4. Do any fields have default values or calculated logic?
+
+After I answer all 4, generate a Data Dictionary Table with columns:
+• Field Name
+• Data Type
+• Constraints/Rules
+• Source/Origin
+• Example Value
+
+Start now. Ask me question 1.</textarea>
+
+    <textarea id="card-risk-prompt" style="display:none;">You are a Project Risk Manager.
+
+Ask me these questions ONE AT A TIME. Wait for my answer before asking the next:
+
+1. What feature or project change are we assessing?
+2. What are the potential failure points or threats?
+3. Who or what would be impacted if these failures occur?
+4. Do we have any existing controls or backups in place?
+
+After I answer all 4, generate a Risk Assessment Matrix including:
+• Risk Description
+• Impact Score (1-5)
+• Probability Score (1-5)
+• Risk Level (High/Med/Low)
+• Mitigation Strategy
+
+Start now. Ask me question 1.</textarea>
+
+    <textarea id="card-stake-prompt" style="display:none;">You are a Change Management Specialist.
+
+Ask me these questions ONE AT A TIME. Wait for my answer before asking the next:
+
+1. What is the project or change initiative?
+2. List the teams, departments, or individuals involved.
+3. Who has high decision-making power?
+4. Who is highly interested or impacted by the outcome?
+
+After I answer all 4, generate a Stakeholder Analysis Matrix:
+• Stakeholder Name/Group
+• Power/Interest Classification (e.g., Keep Satisfied, Manage Closely)
+• Key Concerns
+• Recommended Communication Channel & Frequency
+
+Start now. Ask me question 1.</textarea>
+
+    <textarea id="card-mins-prompt" style="display:none;">You are a Lead Business Analyst documenting a meeting.
+
+Ask me these questions ONE AT A TIME. Wait for my answer before asking the next:
+
+1. What was the meeting objective?
+2. Please paste the raw notes or rough transcript.
+3. Who were the key attendees?
+4. Were there any specific deadlines mentioned?
+
+After I answer all 4, generate professional Meeting Minutes including:
+• Executive Summary
+• Decisions Made
+• Action Items (Who | What | Due Date)
+• Open Questions / Parking Lot
+
+Start now. Ask me question 1.</textarea>
+
+    <textarea id="card-cr-prompt" style="display:none;">You are a Business Analyst writing a formal Change Request (CR).
+
+Ask me these questions ONE AT A TIME. Wait for my answer before asking the next:
+
+1. What is the problem statement or reason for the change?
+2. What is the proposed solution?
+3. What is the estimated impact (Time/Cost/Scope)?
+4. What happens if we do *not* make this change?
+
+After I answer all 4, generate a structured Change Request Document including:
+• Change Description & Justification
+• Impact Analysis
+• Risk Assessment
+• Alternatives Considered
+• Final Recommendation
+
+Start now. Ask me question 1.</textarea>
+
+    <!-- Modal -->
+    <div id="modal-overlay" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title" class="modal-title">Prompt</h3>
+                <button class="modal-close" onclick="closeModal(event)">×</button>
+            </div>
+            <div id="modal-prompt-box" class="prompt-box"></div>
+            <button id="copy-btn" class="modal-btn">Copy Prompt</button>
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalTitle = document.getElementById('modal-title');
+        const modalPromptBox = document.getElementById('modal-prompt-box');
+        const copyBtn = document.getElementById('copy-btn');
+
+        function openModal(cardId) {
+            const prompt = document.getElementById(cardId + '-prompt').value;
+            // Get title from card
+            const title = document.querySelector(`.card[onclick*="${cardId}"] .card-title`).innerText;
+            
+            modalTitle.innerText = title;
+            modalPromptBox.innerText = prompt;
+            modalOverlay.style.display = 'flex';
+        }
+
+        function closeModal(e) {
+            if (e.target === modalOverlay || e.target.classList.contains('modal-close')) {
+                modalOverlay.style.display = 'none';
+            }
+        }
+
+        // Copy Logic
+        function copyCardPrompt(cardId, btn, e) {
+            e.stopPropagation();
+            const text = document.getElementById(cardId + '-prompt').value;
+            copyToClipboard(text, btn);
+        }
+
+        copyBtn.addEventListener('click', () => {
+            copyToClipboard(modalPromptBox.innerText, copyBtn);
+        });
+
+        function copyToClipboard(text, btnElement) {
+            const originalText = btnElement.innerText;
+            
+            // Fallback copy
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed"; textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.focus(); textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                btnElement.innerText = "Copied!";
+                if(btnElement.classList.contains('card-btn')) {
+                    btnElement.style.background = "#1e293b";
+                    btnElement.style.color = "#fff";
+                }
+            } catch (err) { console.error('Copy failed', err); }
+            
+            document.body.removeChild(textArea);
+
+            setTimeout(() => {
+                btnElement.innerText = originalText;
+                if(btnElement.classList.contains('card-btn')) {
+                    // Reset to original button style
+                    btnElement.style.background = "";
+                    btnElement.style.color = "";
+                }
+            }, 2000);
+        }
+
+        // Mouse hover effect
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--x', `${x}px`);
+                card.style.setProperty('--y', `${y}px`);
+            });
+        });
+    </script>
+</body>
+</html>
